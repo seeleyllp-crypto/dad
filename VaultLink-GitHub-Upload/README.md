@@ -1,0 +1,66 @@
+# USB File Locker App
+
+USB File Locker App is a Windows desktop toolkit for locking files and folders with a USB key, keeping a personal vault, reviewing privacy-safe audit logs, and watching for suspicious access patterns.
+
+The Audit Log Viewer can upload its approved privacy-safe report fields to the licensed Railway API and immediately download a signed JSON copy. The server never receives raw files, file contents, USB secrets, passwords, PINs, client names, or full paths.
+
+## First run
+
+Double-click any `Run ... .bat` launcher. `Ensure Dependencies.cmd` checks for Python 3.9 or newer and imports the pinned `cryptography` package. If that package is missing, the launcher installs it from `requirements.txt`, verifies the import, and then opens the selected app. The first setup needs an internet connection; later starts do not reinstall it.
+
+## Main desktop apps
+
+- `usb_file_locker.py` - main locker window
+- `privacy_safety_hub.py` - dashboard and safety controls
+- `personal_vault_pad.py` - simpler personal vault window
+- `audit_log_viewer.py` - signed audit trail viewer
+- `license_issuer.py` - owner-only API license issuer; the admin token is masked and never saved
+- `global_breach_guard.py` - topmost watcher for repeated risky events
+- `text_log_processor.py` - cleans up pasted text-style logs
+- `locked_file_browser.py` - finds locked files fast
+- `perm_unlock_workbench.py` - edit and relock workflow
+- `key_inspector.py` - inspects owner and USB key setup
+- `quick_lock_note.py` - makes locked notes quickly
+
+## API folder
+
+The public Railway-ready API lives in:
+
+- `usb_locker_api/`
+
+That folder is also safe to copy into its own separate repo if you want a standalone API project.
+
+## Issuing licenses
+
+Run `Run License Issuer.bat` or open License Center and choose `ISSUER APP`. Enter the Railway `LICENSE_ADMIN_TOKEN`, choose one of the seven visible ranks, and issue the key. The ranks run from `$5 Starter` through `$20,000+ Pro Baseline`; old `plus`, `pro`, and `signature` keys remain compatible. The admin token is masked, sent only in the `X-License-Admin-Token` header, and never written to settings, receipts, logs, or GitHub. Send the customer only the generated `vlk1...` license key or use `COPY CUSTOMER SETUP` for a token-free handoff note.
+
+Rank names describe software and service packages. The app does not claim HIPAA certification, legal approval, guaranteed protection, or completed professional review.
+
+## Repo safety notes
+
+This repo intentionally leaves out machine-bound or private runtime data such as:
+
+- local audit logs
+- DPAPI-bound audit keys
+- active settings files
+- temporary files
+- generated build output
+- packaged installer folders
+
+Use `settings.example.json` as the template for fresh installs or for documenting config shape.
+
+## Good files to share
+
+- `.py` source files
+- `.bat` launchers
+- `README.txt`
+- `README.md`
+- installer source files like `.spec` and `EasyLockerSetup.cs`
+- `usb_locker_api/`
+
+## Before pushing to GitHub
+
+1. Double-check that no live keys, vault files, or logs were moved into the folder manually.
+2. Make sure `settings.json` stays ignored and only `settings.example.json` is shared.
+3. Review staged files before each commit.
+4. Push the full app repo and the standalone API repo separately if you want cleaner project pages.
